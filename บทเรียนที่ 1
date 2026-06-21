@@ -1,0 +1,23 @@
+int sensorPin = A0;
+
+void setup() {
+  // put your setup code here, to run once:
+  pinMode(sensorPin, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  int value = analogRead(sensorPin);
+  Serial.println(value);
+  delay(500);
+}
+
+คำอธิบาย:
+
+sensorPin = A0; กำหนดให้ใช้ขา Analog A0
+pinMode(sensorPin, INPUT); ตั้งค่าเป็นขารับข้อมูล
+Serial.begin(9600); เปิด Serial Monitor ที่ความเร็ว 9600 bps
+analogRead(sensorPin); อ่านค่า Analog จาก A0 (0-1023)
+Serial.println(value); แสดงค่าที่อ่านได้บน Serial Monitor
+delay(500); หน่วงเวลา 500 มิลลิวินาที (0.5 วินาที) ก่อนอ่านค่าใหม่อีกครั้ง
